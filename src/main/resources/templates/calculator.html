@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Geotechnical Bearing Capacity Calculator</title>
+
+    <link rel="stylesheet" href="/css/calculator.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="language-switcher">
+        <a href="/?lang=en">English</a> |
+        <a href="/?lang=fr">Français</a>
+    </div>
+
+    <h1 th:text="#{app.title}"></h1>
+
+    <p class="description" th:text="#{app.subtitle}"></p>
+
+    <form action="/calculate" method="post">
+
+        <div class="input-group">
+            <label th:text="#{form.cohesion}"></label>
+            <input type="number" step="any" min="0" name="cohesion" placeholder="25" required>
+        </div>
+
+        <div class="input-group">
+            <label th:text="#{form.nc}"></label>
+            <input type="number" step="any" min="0" name="nc" placeholder="30" required>
+        </div>
+
+        <div class="input-group">
+            <label th:text="#{form.unitWeight}"></label>
+            <input type="number" step="any" min="0" name="unitWeight" placeholder="18" required>
+        </div>
+
+        <div class="input-group">
+            <label th:text="#{form.depth}"></label>
+            <input type="number" step="any" min="0" name="depth" placeholder="1.5" required>
+        </div>
+
+        <div class="input-group">
+            <label th:text="#{form.nq}"></label>
+            <input type="number" step="any" min="0" name="nq" placeholder="18" required>
+        </div>
+
+        <div class="input-group">
+            <label th:text="#{form.footingWidth}"></label>
+            <input type="number" step="any" min="0" name="footingWidth" placeholder="2" required>
+        </div>
+
+        <div class="input-group">
+            <label th:text="#{form.ny}"></label>
+            <input type="number" step="any" min="0" name="ny" placeholder="22" required>
+        </div>
+
+        <button type="submit" th:text="#{form.button}"></button>
+
+    </form>
+
+    <div class="result" th:if="${result}">
+
+        <h2 th:text="#{result.title}"></h2>
+
+        <p>
+            <span th:text="#{result.label}"></span>
+            <strong th:text="${result}"></strong>
+            kPa
+        </p>
+
+    </div>
+
+    <section class="explanation">
+
+        <h2 th:text="#{formula.title}"></h2>
+
+        <p class="formula" th:text="#{formula.text}"></p>
+
+        <p th:text="#{formula.description}"></p>
+
+        <ul>
+            <li>
+                <strong>c</strong>:
+                <span th:text="#{formula.c}"></span>
+            </li>
+
+            <li>
+                <strong>γ</strong>:
+                <span th:text="#{formula.gamma}"></span>
+            </li>
+
+            <li>
+                <strong>D<sub>f</sub></strong>:
+                <span th:text="#{formula.df}"></span>
+            </li>
+
+            <li>
+                <strong>B</strong>:
+                <span th:text="#{formula.b}"></span>
+            </li>
+
+            <li>
+                <strong>N<sub>c</sub>, N<sub>q</sub>, N<sub>γ</sub></strong>:
+                <span th:text="#{formula.factors}"></span>
+            </li>
+        </ul>
+
+        <p class="note" th:text="#{formula.note}"></p>
+
+    </section>
+
+</div>
+
+</body>
+
+</html>
